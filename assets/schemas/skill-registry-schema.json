@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://esports-fairness-scoring/schemas/skill-registry.json",
+  "title": "Skill Registry Schema",
+  "description": "Schema for the skill registry that manages all available skills in the esports-fairness-scoring harness",
+  "type": "object",
+  "required": ["version", "skills", "hooks", "tool_definitions"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Registry schema version"
+    },
+    "skills": {
+      "type": "array",
+      "description": "Registry of all available skills",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "file_path", "frontmatter", "inputs", "outputs"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique skill identifier"
+          },
+          "description": {
+            "type": "string",
+            "description": "When to trigger this skill and what it does"
+          },
+          "file_path": {
+            "type": "string",
+            "description": "Relative path to skill markdown file"
+          },
+          "category": {
+            "type": "string",
+            "enum": ["main", "sub", "utility"],
+            "description": "Skill category for routing"
+          },
+          "frontmatter": {
+            "type": "object",
+            "required": ["name", "description"],
+            "properties": {
+              "name": {"type": "string"},
+              "description": {"type": "string"}
+            }
+          },
+          "inputs": {
+            "type": "object",
+            "description": "Input schema for the skill"
+          },
+          "outputs": {
+            "type": "object",
+            "description": "Output schema for the skill"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Skills this skill depends on"
+          },
+          "tools_required": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Tools required by this skill"
+          },
+          "execution": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": ["sequential", "parallel", "conditional"],
+                "description": "Execution mode"
+              },
+              "timeout_seconds": {
+                "type": "number",
+                "minimum": 1
+              },
+              "max_retries": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "hooks": {
+      "type": "object",
+      "description": "Lifecycle hooks for skill execution",
+      "properties": {
+        "before_execution": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/hook"}
+        },
+        "after_execution": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/hook"}
+        },
+        "on_error": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/hook"}
+        },
+        "on_quality_gate_failure": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/hook"}
+        }
+      }
+    },
+    "tool_definitions": {
+      "type": "object",
+      "description": "Tool definitions available to skills",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "description", "schema", "handler"],
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "schema": {
+            "type": "object",
+            "description": "Input/output schema for the tool"
+          },
+          "handler": {
+            "type": "string",
+            "description": "Handler function reference"
+          }
+        }
+      }
+    },
+    "routing_rules": {
+      "type": "array",
+      "description": "Chain-of-thought routing rules",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string",
+            "description": "Condition expression"
+          },
+          "target_skill": {
+            "type": "string",
+            "description": "Skill to route to when condition matches"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "hook": {
+      "type": "object",
+      "required": ["name", "handler"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "handler": {
+          "type": "string"
+        },
+        "async": {
+          "type": "boolean",
+          "default": false
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}

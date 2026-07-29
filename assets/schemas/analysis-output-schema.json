@@ -1,0 +1,196 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://esports-fairness-scoring/schemas/analysis-output.json",
+  "title": "Analysis Output Schema",
+  "description": "Schema for the esports tournament fairness analysis output",
+  "type": "object",
+  "required": [
+    "analysis_id",
+    "timestamp",
+    "language",
+    "requirements",
+    "evidence_bundle",
+    "scorecard",
+    "verdict",
+    "recommendations",
+    "disclosure",
+    "evidence_chain",
+    "quality_gates"
+  ],
+  "properties": {
+    "analysis_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique analysis identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Analysis completion timestamp"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "vi"],
+      "description": "Output language"
+    },
+    "requirements": {
+      "type": "object",
+      "required": ["object_of_analysis", "scope", "timeframe", "target_audience"],
+      "properties": {
+        "object_of_analysis": {"type": "string"},
+        "scope": {"type": "string"},
+        "timeframe": {"type": "string"},
+        "available_inputs": {"type": "array", "items": {"type": "string"}},
+        "target_audience": {"type": "string"},
+        "analysis_type": {"type": "string"}
+      }
+    },
+    "evidence_bundle": {
+      "type": "object",
+      "properties": {
+        "current_data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {"type": "string"},
+              "url": {"type": "string"},
+              "retrieved_at": {"type": "string", "format": "date-time"},
+              "tier": {"type": "string", "enum": ["Tier 1", "Tier 2", "Tier 3", "Tier 4"]}
+            }
+          }
+        },
+        "authoritative_docs": {"type": "array"},
+        "recent_news": {"type": "array"},
+        "reference_benchmarks": {"type": "array"}
+      }
+    },
+    "scorecard": {
+      "type": "object",
+      "required": ["fairness_dimensions", "integrity_risks", "overall_score"],
+      "properties": {
+        "fairness_dimensions": {
+          "type": "object",
+          "properties": {
+            "format_fairness": {"type": "number", "minimum": 0, "maximum": 100},
+            "integrity_measures": {"type": "number", "minimum": 0, "maximum": 100},
+            "rule_clarity": {"type": "number", "minimum": 0, "maximum": 100},
+            "incentive_alignment": {"type": "number", "minimum": 0, "maximum": 100},
+            "inclusion_accessibility": {"type": "number", "minimum": 0, "maximum": 100}
+          }
+        },
+        "integrity_risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "risk_type": {"type": "string"},
+              "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+              "signals": {"type": "array", "items": {"type": "string"}},
+              "mitigation": {"type": "string"}
+            }
+          }
+        },
+        "overall_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["category", "confidence"],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["fair_tournament", "conditional", "high_integrity_risk", "inconclusive"]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reasoning": {"type": "string"}
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {"type": "string"},
+          "priority": {"type": "string", "enum": ["high", "medium", "low"]},
+          "effort": {"type": "string"},
+          "impact": {"type": "string"}
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "probability": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "properties": {
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "data_availability": {"type": "string", "enum": ["full", "partial", "historical", "unavailable"]},
+        "degradation_level": {"type": "integer", "minimum": 0, "maximum": 4}
+      }
+    },
+    "evidence_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": {"type": "string"},
+          "sources": {"type": "array", "items": {"type": "string"}},
+          "tier": {"type": "string"},
+          "judgment_flag": {"type": "boolean"}
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "properties": {
+        "universal": {
+          "type": "object",
+          "properties": {
+            "U1": {"type": "boolean"},
+            "U2": {"type": "boolean"},
+            "U3": {"type": "boolean"},
+            "U4": {"type": "boolean"},
+            "U5": {"type": "boolean"},
+            "U6": {"type": "boolean"}
+          }
+        },
+        "domain": {
+          "type": "object",
+          "properties": {
+            "G1": {"type": "boolean"},
+            "G2": {"type": "boolean"},
+            "G3": {"type": "boolean"},
+            "G4": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "execution_metadata": {
+      "type": "object",
+      "properties": {
+        "total_tokens_used": {"type": "integer"},
+        "execution_time_seconds": {"type": "number"},
+        "skills_invoked": {"type": "array", "items": {"type": "string"}},
+        "retries_attempted": {"type": "integer"},
+        "degradation_events": {"type": "integer"}
+      }
+    }
+  }
+}

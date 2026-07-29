@@ -1,0 +1,25 @@
+{
+  "library_id": "972026-skill-library",
+  "library_name": "972026 Skill Library",
+  "standard_version": "1.0",
+  "ideas_source": "moreidea.txt (159–308)",
+  "projects": {
+    "258": {
+      "slug": "esports-fairness-scoring",
+      "folder": "258-esports-fairness-scoring",
+      "name": "esports-fairness-scoring",
+      "title": "Fairness Scoring Analysis for Esports Tournaments",
+      "status": "complete",
+      "phase": "6",
+      "version": "1.1.0",
+      "started": "2026-07-08",
+      "completed": "2025-01-28",
+      "description": "Esports Tournament Fairness & Integrity Scoring analysis & decision-support harness with flexible agent architecture."
+    }
+  },
+  "build_mode": "sequential",
+  "last_updated": "2025-01-28",
+  "total_completed": 1,
+  "total_in_progress": 0,
+  "total_pending": 149
+}

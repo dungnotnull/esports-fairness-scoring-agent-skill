@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://esports-fairness-scoring/schemas/agent-message.json",
+  "title": "Agent Message Schema",
+  "description": "Schema for inter-agent communication messages",
+  "type": "object",
+  "required": ["message_id", "timestamp", "sender", "receiver", "type", "payload"],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique message identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Message creation timestamp"
+    },
+    "sender": {
+      "type": "string",
+      "description": "Sending agent or skill identifier"
+    },
+    "receiver": {
+      "type": "string",
+      "description": "Receiving agent or skill identifier (or '*' for broadcast)"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["request", "response", "event", "error", "control"],
+      "description": "Message type"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Message payload with agent-specific data"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Correlation ID for request-response patterns"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 5,
+      "description": "Message priority (0-10, higher is more urgent)"
+    },
+    "ttl": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Time-to-live in milliseconds"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "trace_id": {"type": "string"},
+        "span_id": {"type": "string"},
+        "token_count": {"type": "integer"},
+        "execution_time_ms": {"type": "integer"}
+      }
+    }
+  }
+}

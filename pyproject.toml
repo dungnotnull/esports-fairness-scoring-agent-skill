@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esports-fairness-scoring"
+version = "1.0.0"
+description = "Fairness Scoring Analysis for Esports Tournaments — Evidence-backed analysis harness"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "972026 Skill Library", email = "info@972026.org"}
+]
+maintainers = [
+    {name = "972026 Skill Library", email = "info@972026.org"}
+]
+keywords = [
+    "esports",
+    "fairness",
+    "integrity",
+    "tournament",
+    "scoring",
+    "analysis",
+    "decision-support",
+    "claude-code",
+    "skill"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Games/Entertainment",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Typing :: Typed"
+]
+requires-python = ">=3.11"
+dependencies = [
+    "crawl4ai>=0.3.0",
+    "feedparser>=6.0.10",
+    "python-dateutil>=2.8.2",
+    "requests>=2.31.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "flake8>=6.0.0",
+    "mypy>=1.5.0",
+    "pre-commit>=3.3.0"
+]
+test = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/972026/esports-fairness-scoring"
+Documentation = "https://github.com/972026/esports-fairness-scoring/blob/main/README.md"
+Repository = "https://github.com/972026/esports-fairness-scoring"
+Issues = "https://github.com/972026/esports-fairness-scoring/issues"
+Changelog = "https://github.com/972026/esports-fairness-scoring/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt"]
+
+[tool.flake8]
+max-line-length = 100
+exclude = [".git", "__pycache__", "venv", ".venv", "build", "dist"]
+ignore = ["E203", "W503"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = ["venv", ".venv", "__pycache__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["tools"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError"
+]
